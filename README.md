@@ -1,17 +1,32 @@
-# Palavra & Fé — Edição Definitiva Independente (por MentoraHub)
+# Palavra & Fé (por MentoraHub)
 
-Projeto **100% independente de terceiros**: a Bíblia inteira (**66 livros, 1.189 capítulos, 31.104 versículos** — Almeida ARC 1911, domínio público CC0 1.0) já está em `./texto/json/`, e os **30 devocionais** estão separados em `./data/devocionais.json` para você editar ou expandir (para 90 ou 365 dias) sem tocar no código!
+Bíblia Almeida ARC 1911 (domínio público, CC0 1.0), devocional diário, busca, planos e caderno de oração.
+Publicado em https://rodrigojramosdev.github.io/palavra-e-fe/ — 100% estático, sem servidor, login ou serviços pagos.
 
-## Estrutura
-- `index.html` — aplicativo completo
-- `manifest.json` + `icon-192.png` + `icon-512.png` — PWA instalável no celular
-- `sw.js` — cache inteligente (`network-first` para devocionais/app; `cache-first` para a Bíblia imutável)
-- `hero.jpg` + `og-cover.jpg` — capa matinal e cartão de compartilhamento no WhatsApp
-- `data/devocionais.json` — camada editorial separada (edite ou expanda aqui!)
-- `texto/json/01-GEN.json` ... `66-REV.json` — todos os 66 livros da Bíblia Almeida ARC 1911 (CC0)
+## Arquivos
+- `index.html` — telas
+- `styles.css` — aparência e temas
+- `app.js` — funcionamento
+- `busca-worker.js` — busca nos 66 livros
+- `sw.js` — uso sem internet
+- `manifest.json`, `icon-192.png`, `icon-512.png`, `hero.jpg`, `og-cover.jpg`
+- `data/devocionais.json` — devocionais
+- `texto/json/` — Bíblia (66 arquivos)
 
-## Como subir na raiz do GitHub Pages
-1. Extraia o ZIP.
-2. Abra a pasta e selecione **todos os itens lá de dentro** (`index.html`, `manifest.json`, `sw.js`, `hero.jpg`, `og-cover.jpg`, `icon-192.png`, `icon-512.png`, `README.md`, e as pastas `data/` e `texto/`).
-3. Arraste para a **raiz** do seu repositório `palavra-e-fe` (**Add file → Upload files**) e clique em **Commit changes**.
-4. Aguarde ~1 minuto e abra `https://rodrigojramosdev.github.io/palavra-e-fe/`.
+## Editar os devocionais
+Campos: `id` (único), `mood`, `theme`, `title`, `verse`, `ref`, `reflection`, `action`, `prayer`, `declaration`.
+Opcional: `simple` (explicação em palavras de hoje, mostrada separada do texto bíblico).
+O campo `verse` deve ser copiado exatamente de `texto/json/`. O devocional do dia muda sozinho, à meia-noite do aparelho.
+`mood` deve ser um destes: Ansiedade, Família, Finanças / Trabalho, Luta / Medo, Sabedoria, Gratidão.
+
+## Constantes em `app.js`
+- `APP_URL` — endereço do app usado nos compartilhamentos
+- `MENTORAHUB_URL` — link do MentoraHub
+
+Se o endereço mudar, atualize também as tags `canonical` e `og:` do `index.html`.
+
+## Ao publicar uma atualização
+Se mudar imagens ou quiser forçar a renovação, troque `pef-shell-v7` por `v8` no `sw.js`.
+
+## Publicar
+Envie os arquivos para a raiz do repositório (Add file → Upload files), mantendo a pasta `data/`. A pasta `texto/` não muda.
