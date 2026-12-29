@@ -1,0 +1,22 @@
+{
+  "name": "Palavra & Fé — por MentoraHub",
+  "short_name": "Palavra & Fé",
+  "description": "Bíblia Sagrada completa (Almeida ARC 1911 CC0), 30 devocionais, planos de 7 dias, áudio e caderno de oração.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf8f4",
+  "theme_color": "#0f172a",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
